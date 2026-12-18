@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020"><title>AES Playground</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main class="shell">
+  <header class="header"><div class="brand"><span class="brand-mark">◆</span> AES Playground</div><span class="badge"><span class="live-dot"></span> Local browser crypto</span></header>
+  <div class="intro"><div class="eyebrow">AES-256-GCM TEST BENCH</div><h1>Encrypt with confidence.</h1><p>Generate a key and test values for your projects. Everything runs in your browser.</p></div>
+  <section class="workspace" aria-label="AES playground">
+    <div class="key-panel">
+      <div class="key-heading"><div><span class="panel-kicker">YOUR KEY</span><h2>Encryption key</h2></div><button id="generate" class="secondary">↻ Generate key</button></div>
+      <div class="field-row"><input id="key" type="text" spellcheck="false" autocomplete="off" placeholder="Generate or paste a Base64 key" aria-label="Base64 AES key"><button class="icon-button" data-copy="key" aria-label="Copy key" title="Copy key">⧉</button></div>
+      <div id="key-status" class="status" aria-live="polite"></div>
+    </div>
+    <div class="tool-panel">
+      <div class="tabs" role="tablist" aria-label="Operation"><button id="encrypt-tab" class="tab active" role="tab" aria-selected="true" aria-controls="encrypt-panel">Encrypt</button><button id="decrypt-tab" class="tab" role="tab" aria-selected="false" aria-controls="decrypt-panel">Decrypt</button></div>
+      <div id="encrypt-panel" class="tab-panel" role="tabpanel" aria-labelledby="encrypt-tab">
+        <div class="two-col">
+          <div class="editor"><div class="editor-head"><label for="plaintext">Plaintext</label><span>UTF-8 text</span></div><textarea id="plaintext" placeholder="Enter text to encrypt"></textarea></div>
+          <div class="editor"><div class="editor-head"><label for="encrypted">Encrypted payload</label><button class="text-button" data-copy="encrypted">Copy output ⧉</button></div><textarea id="encrypted" readonly placeholder="Your payload will appear here"></textarea></div>
+        </div>
+        <div class="panel-footer"><button id="encrypt" class="primary">Encrypt value <span aria-hidden="true">→</span></button><span>Fresh random nonce for every encryption</span></div>
+      </div>
+      <div id="decrypt-panel" class="tab-panel" role="tabpanel" aria-labelledby="decrypt-tab" hidden>
+        <div class="two-col">
+          <div class="editor"><div class="editor-head"><label for="payload">Encrypted payload</label><span>Base64</span></div><textarea id="payload" placeholder="Paste a payload to decrypt"></textarea></div>
+          <div class="editor"><div class="editor-head"><label for="decrypted">Decrypted text</label><button class="text-button" data-copy="decrypted">Copy output ⧉</button></div><textarea id="decrypted" readonly placeholder="Your plaintext will appear here"></textarea></div>
+        </div>
+        <div class="panel-footer"><button id="decrypt" class="primary">Decrypt value <span aria-hidden="true">→</span></button><span>Requires the matching key and payload</span></div>
+      </div>
+    </div>
+  </section>
+  <details class="details"><summary>Format &amp; security notes <span aria-hidden="true">⌄</span></summary><div class="details-body"><p>Key: 32 random bytes in standard padded Base64. Payload: <code>Base64(nonce[12] || ciphertext || tag[16])</code>. Text is UTF-8, the GCM tag is 128 bits, and no additional authenticated data is used.</p><p>The browser does not transmit or persist your inputs. Keep keys private: anyone with the key and payload can decrypt the value. A new key cannot decrypt payloads made with an older key.</p></div></details>
+  <footer>Built with the Web Crypto API · AES-256-GCM</footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div><script src="./script.js"></script>
+</body>
+</html>
